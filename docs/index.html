@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chất lượng không khí</title>
+<script>
+  // Same light/dark choice as the other tuongphanbase pages, else the system's.
+  (function(){
+    let t = null; try{ t = localStorage.getItem('fleet_theme'); }catch(e){}
+    document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  })();
+</script>
+<link rel="stylesheet" href="../emailer-dashboard/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-name" href="../emailer-dashboard/">tuongphanbase</a>
+  <nav class="appbar-tabs" aria-label="Trang">
+    <a href="../emailer-dashboard/">Bot</a>
+    <a href="../emailer-dashboard/prices.html">Giá hôm nay</a>
+    <a href="../emailer-dashboard/projects.html">Dự án</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Chất lượng không khí</h1>
+      <div class="page-sub">Sáng nào AQI ở Hà Nội hoặc TP.HCM xấu thì gửi email kèm gợi ý.</div>
+    </div>
+    <a class="btn" href="https://github.com/tuongphanbase/air-quality-emailer">Mã nguồn</a>
+  </div>
+  <section class="panel" aria-label="Lần chạy gần nhất">
+    <dl class="facts">
+      <div><dt>Trạng thái</dt><dd><span class="tag" id="state">Đang tải…</span></dd></div>
+      <div><dt>Email sáng nay</dt><dd id="email">—</dd></div>
+      <div><dt>Cập nhật</dt><dd id="updated">—</dd></div>
+      <div><dt>Lịch đặt</dt><dd>06:15 hằng ngày (giờ Việt Nam)</dd></div>
+    </dl>
+    <p class="note" id="note" hidden></p>
+  </section>
+  <section class="cities" id="cities" aria-label="Các thành phố"></section>
+  <p class="foot" id="foot"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
