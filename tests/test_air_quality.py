@@ -4,6 +4,7 @@ Offline checks of parsing, the send decision and the email, using saved
 answers from Open-Meteo and WAQI in tests/fixtures/.
 """
 import json
+from email.header import decode_header, make_header
 import os
 import smtplib
 import sys
@@ -174,7 +175,7 @@ class Decision(unittest.TestCase):
         meta, _, subject = self.run_generate([(bot.CITIES[0], reading(40), None),
                                               (bot.CITIES[1], reading(45), None)], always=True)
         self.assertTrue(meta["send"])
-        self.assertTrue(subject.startswith("AQI sáng nay"))
+        self.assertTrue(subject.startswith("AQI hôm nay"))
 
     def test_source_failure_is_reported_not_sent(self):
         meta, status, _ = self.run_generate([(c, None, "Open-Meteo: down") for c in bot.CITIES])
@@ -200,6 +201,10 @@ class Email(unittest.TestCase):
             self.assertIn("101", body)
         self.assertIn("#ff0000", html)  # Hà Nội 168 = Xấu, red
         self.assertIn("lúc 08h", text)
+        # Sent whenever the run happens, so no "morning" in the heading.
+        self.assertNotIn("sáng nay", html)
+        self.assertNotIn("không khí sáng", text)
+        self.assertIn("Chất lượng không khí hôm nay", html)
 
     def test_city_that_failed_is_shown(self):
         html = bot.build_html([(bot.CITIES[0], None, "Open-Meteo: <down>")], "t", 101)
@@ -239,6 +244,9 @@ class Email(unittest.TestCase):
                 server = smtp.return_value.__enter__.return_value
                 msg = server.send_message.call_args[0][0]
                 self.assertEqual(msg["To"], "b@example.com")
+                # The sender shows a name, like "Giá xăng dầu" in fuel-price-emailer.
+                sender = str(make_header(decode_header(msg["From"])))
+                self.assertEqual(sender, "Chất lượng không khí <a@example.com>")
                 with open("latest.json", encoding="utf-8") as f:
                     self.assertEqual(json.load(f)["subject"], "Không khí xấu")
             finally:

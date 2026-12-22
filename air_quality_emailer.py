@@ -52,6 +52,7 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from email.utils import formataddr
 from html import escape
 
 import requests
@@ -75,6 +76,7 @@ CITIES = [
 EMAIL_DIR = "email"
 STATUS_FILE = os.path.join("docs", "latest.json")  # read by docs/ and the dashboard's warning check
 LAST_EMAIL_FILE = "latest.json"  # read by emailer-dashboard's "last email" line
+SENDER_NAME = "Chất lượng không khí"  # shown as the sender, like "Giá xăng dầu" in fuel-price-emailer
 HISTORY_FILE = "aqi_history.csv"  # date,city,aqi: the day's highest AQI (read by emailer-dashboard)
 CHART_FILE = "chart.png"
 CHART_DAYS = 90
@@ -391,14 +393,14 @@ def build_subject(results, now):
     date = now.strftime("%d/%m/%Y")
     if not bad:
         parts = [f"{c[1]} {r['aqi']}" for c, r, _ in results if r]
-        return f"AQI sáng nay: {', '.join(parts) or 'không đọc được'} - {date}"
+        return f"AQI hôm nay: {', '.join(parts) or 'không đọc được'} - {date}"
     parts = [f"{c[1]} AQI {worst(r)} ({level_for(worst(r))['name']})" for c, r in bad]
     return f"Không khí xấu: {', '.join(parts)} - {date}"
 
 
 def build_plain_text(results, timestamp, threshold=None, chart=None):
     threshold = AQI_THRESHOLD if threshold is None else threshold
-    lines = [f"Chất lượng không khí sáng {timestamp}", ""]
+    lines = [f"Chất lượng không khí lúc {timestamp}", ""]
     for city, r, err in results:
         if r is None:
             lines += [f"{city[1]}: không đọc được dữ liệu ({err})", ""]
@@ -468,7 +470,7 @@ def build_html(results, timestamp, threshold=None, chart=None):
 <body style="margin:0;padding:0;background:#f4f4f4;">
 <div style="max-width:560px;margin:0 auto;padding:16px;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111;">
   <div style="background:#fff;border-radius:12px;padding:18px;">
-    <h1 style="font-size:19px;margin:0 0 4px;">Chất lượng không khí sáng nay</h1>
+    <h1 style="font-size:19px;margin:0 0 4px;">Chất lượng không khí hôm nay</h1>
     <div style="font-size:13px;color:#555;margin:0 0 14px;">{escape(timestamp)}</div>
     {cards}
     {chart_html}
@@ -592,7 +594,7 @@ def cmd_send():
         # "related" lets <img src="cid:aqichart"> find the image.
         with open(chart_path, "rb") as f:
             images.append(("aqichart", f.read(), "bieu-do.png"))
-    msg = botkit.build_email(subject, GMAIL_ADDRESS, AIR_QUALITY_RECIPIENT, text_body, draft["html"],
+    msg = botkit.build_email(subject, formataddr((SENDER_NAME, GMAIL_ADDRESS)), AIR_QUALITY_RECIPIENT, text_body, draft["html"],
                              charset="utf-8", inline_images=images)
     botkit.send_email(msg, GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
     print("Sent!")
