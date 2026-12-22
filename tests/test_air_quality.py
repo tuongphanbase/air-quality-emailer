@@ -141,6 +141,7 @@ class Decision(unittest.TestCase):
             os.chdir(tmp)
             try:
                 with mock.patch.object(bot, "fetch_readings", return_value=results), \
+                        mock.patch.object(bot, "fetch_daily_peaks", return_value={}), \
                         mock.patch.object(bot, "ALWAYS_SEND", always), \
                         mock.patch.object(bot, "AQI_THRESHOLD", 101):
                     bot.cmd_generate()

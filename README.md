@@ -7,6 +7,12 @@ groups), it emails the readings with a short suggestion per city: who should
 wear a mask, whether to close the windows, skip outdoor exercise, and so on.
 On a clean morning nothing is sent.
 
+Below the readings is a chart of each city's highest AQI per day over the last
+90 days. The bot asks Open-Meteo for the past days on every run (it keeps about
+three months), so the chart is full from the first email. It is an inline PNG
+from `botchart.py` (shared with the other bots, original in
+`emailer-dashboard`), since Gmail removes SVG.
+
 Runs on GitHub Actions, like the other `*-emailer` repos. Status page:
 https://tuongphanbase.github.io/air-quality-emailer/
 
@@ -60,6 +66,9 @@ Actions -> Variables):
 
 - `docs/latest.json`: this morning's readings, read by the status page and by
   emailer-dashboard's warning check (`status` is `ok` or `source failed`)
+- `aqi_history.csv`: the highest AQI of each day (6h to 21h) per city, also on
+  mornings without an email. Always from Open-Meteo, even with a WAQI token, so
+  the days can be compared. Read by emailer-dashboard's morning summary
 - `latest.json`: the last email sent (subject, text, time), for the
   dashboard's "last email" line
 

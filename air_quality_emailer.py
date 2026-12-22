@@ -11,8 +11,9 @@ morning nothing is sent.
 Runs in two phases, like the sibling *-emailer repos:
 
     python air_quality_emailer.py generate
-        -> reads the AQI, writes docs/latest.json (the status page) and,
-           on a bad morning, the email to ./email/
+        -> reads the AQI, writes docs/latest.json (the status page),
+           aqi_history.csv (the highest AQI of every day, for the chart)
+           and, on a bad morning, the email to ./email/
 
     python air_quality_emailer.py send
         -> sends ./email/* via Gmail SMTP and writes latest.json
@@ -46,6 +47,7 @@ ENVIRONMENT
     TIMEZONE                optional, default Asia/Ho_Chi_Minh
 """
 
+import csv
 import json
 import os
 import smtplib
@@ -53,11 +55,14 @@ import ssl
 import sys
 import time
 from datetime import datetime, timezone
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from html import escape
 
 import requests
+
+import botchart
 
 SCRIPT_VERSION = "1.0"
 USER_AGENT = "air-quality-emailer/1.0 (personal morning alert)"
@@ -74,6 +79,10 @@ CITIES = [
 EMAIL_DIR = "email"
 STATUS_FILE = os.path.join("docs", "latest.json")  # read by docs/ and the dashboard's warning check
 LAST_EMAIL_FILE = "latest.json"  # read by emailer-dashboard's "last email" line
+HISTORY_FILE = "aqi_history.csv"  # date,city,aqi: the day's highest AQI (read by emailer-dashboard)
+CHART_FILE = "chart.png"
+CHART_DAYS = 90
+PAST_DAYS = 92  # as far back as Open-Meteo's air-quality API goes
 
 
 def _env(name, default=""):
@@ -274,6 +283,89 @@ def fetch_readings(today):
     return [(c, readings.get(c[0]), None if c[0] in readings else errors.get(c[0])) for c in CITIES]
 
 
+# --- History ---------------------------------------------------------------
+
+def parse_daily_peaks(location, last_day, start_hour=None, end_hour=None):
+    """{"YYYY-MM-DD": highest hourly us_aqi between start_hour and end_hour} up
+    to last_day, from one location's Open-Meteo answer."""
+    start_hour = DAY_START_HOUR if start_hour is None else start_hour
+    end_hour = DAY_END_HOUR if end_hour is None else end_hour
+    peaks = {}
+    hourly = location.get("hourly") or {}
+    for t, v in zip(hourly.get("time") or [], hourly.get("us_aqi") or []):
+        v = _number(v)
+        if v is None or t[:10] > last_day or not start_hour <= int(t[11:13]) <= end_hour:
+            continue
+        peaks[t[:10]] = max(round(v), peaks.get(t[:10], 0))
+    return peaks
+
+
+def fetch_daily_peaks(today):
+    """{city name: {day: peak}} for the last PAST_DAYS days and today. A request
+    of its own, so a problem with it can't stop this morning's readings."""
+    params = {
+        "latitude": ",".join(str(c[2]) for c in CITIES),
+        "longitude": ",".join(str(c[3]) for c in CITIES),
+        "hourly": "us_aqi",
+        "timezone": TIMEZONE,
+        "past_days": PAST_DAYS,
+        "forecast_days": 1,
+    }
+    data = http_get_json(OPEN_METEO_URL, params)
+    locations = data if isinstance(data, list) else [data]
+    if len(locations) != len(CITIES):
+        raise ValueError(f"Open-Meteo returned {len(locations)} locations for {len(CITIES)} cities")
+    return {c[1]: parse_daily_peaks(loc, today) for c, loc in zip(CITIES, locations)}
+
+
+def load_history():
+    """{(day, city name): aqi} from HISTORY_FILE."""
+    history = {}
+    if os.path.exists(HISTORY_FILE):
+        with open(HISTORY_FILE, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                aqi = _number(row.get("aqi"))
+                if row.get("date") and row.get("city") and aqi is not None:
+                    history[row["date"], row["city"]] = round(aqi)
+    return history
+
+
+def update_history(results, today):
+    """Bring HISTORY_FILE up to date and return it.
+
+    Open-Meteo gives the last PAST_DAYS days every time, so the first run
+    already has three months, a day without a run leaves no gap, and yesterday's
+    forecast is replaced by the model's later value. If that request fails,
+    today's row comes from this morning's reading instead. Always Open-Meteo,
+    never WAQI: a station and the city model differ, and mixing them would
+    look like a change in the air.
+    """
+    history = load_history()
+    try:
+        for name, peaks in fetch_daily_peaks(today).items():
+            history.update({(day, name): aqi for day, aqi in peaks.items()})
+    except Exception as e:  # the chart must never stop the alert
+        print(f"  Could not read the past days' AQI ({e}); keeping the saved ones", file=sys.stderr)
+        for city, r, _ in results:
+            if r and r["source"].startswith("Open-Meteo"):
+                history[today, city[1]] = worst(r)
+    if history:
+        with open(HISTORY_FILE, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["date", "city", "aqi"])
+            writer.writerows([day, name, aqi] for (day, name), aqi in sorted(history.items()))
+    return history
+
+
+def history_chart(history, today):
+    """botchart.email_chart()'s {"png", "html", "text"}: one small chart per city."""
+    panels = [botchart.panel(c[1], [(day, aqi) for (day, name), aqi in sorted(history.items()) if name == c[1]],
+                             days=CHART_DAYS, today=today, good="down", change=False)
+              for c in CITIES]
+    return botchart.email_chart("aqichart", panels, note=(
+        "AQI cao nhất mỗi ngày theo Open-Meteo, hôm nay là dự báo. Trên 100 là kém, trên 150 là xấu."))
+
+
 # --- Deciding --------------------------------------------------------------
 
 def worst(reading):
@@ -318,7 +410,7 @@ def build_subject(results, now):
     return f"Không khí xấu: {', '.join(parts)} - {date}"
 
 
-def build_plain_text(results, timestamp, threshold=None):
+def build_plain_text(results, timestamp, threshold=None, chart=None):
     threshold = AQI_THRESHOLD if threshold is None else threshold
     lines = [f"Chất lượng không khí sáng {timestamp}", ""]
     for city, r, err in results:
@@ -336,6 +428,8 @@ def build_plain_text(results, timestamp, threshold=None):
         for tip in lvl["advice"]:
             lines.append(f"  - {tip}")
         lines.append("")
+    if chart:
+        lines += ["AQI cao nhất mỗi ngày:"] + chart["text"] + [""]
     lines += [
         f"Email này chỉ gửi khi AQI (thang US) của một thành phố từ {threshold} trở lên.",
         "Nguồn: " + ", ".join(sorted({r['source'] for _, r, _ in results if r})) +
@@ -377,9 +471,11 @@ def render_city_html(city, r, err):
 </div>"""
 
 
-def build_html(results, timestamp, threshold=None):
+def build_html(results, timestamp, threshold=None, chart=None):
     threshold = AQI_THRESHOLD if threshold is None else threshold
     cards = "".join(render_city_html(c, r, e) for c, r, e in results)
+    chart_html = (f'<h2 style="font-size:15px;margin:16px 0 8px;">Những ngày qua</h2>{chart["html"]}'
+                  if chart else "")
     sources = ", ".join(sorted({r["source"] for _, r, _ in results if r})) or "không có"
     return f"""<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"></head>
@@ -389,6 +485,7 @@ def build_html(results, timestamp, threshold=None):
     <h1 style="font-size:19px;margin:0 0 4px;">Chất lượng không khí sáng nay</h1>
     <div style="font-size:13px;color:#555;margin:0 0 14px;">{escape(timestamp)}</div>
     {cards}
+    {chart_html}
     <div style="font-size:12px;color:#666;line-height:1.5;margin-top:8px;">
       Email này chỉ gửi khi AQI (thang US) của Hà Nội hoặc TP.HCM, lúc này hoặc trong dự báo hôm nay,
       từ {threshold} trở lên. Nguồn: {escape(sources)}. Open-Meteo dùng dữ liệu CAMS (Copernicus),
@@ -468,6 +565,7 @@ def cmd_generate():
 
     send = ALWAYS_SEND or any(is_bad(r) for _, r, _ in results)
     write_status(results, "ok", send, now)
+    history = update_history(results, now.strftime("%Y-%m-%d"))
     if not send:
         with open(os.path.join(EMAIL_DIR, "meta.json"), "w") as f:
             json.dump({"send": False}, f)
@@ -476,8 +574,12 @@ def cmd_generate():
 
     timestamp = now.strftime("%H:%M %d/%m/%Y")
     subject = build_subject(results, now)
-    _write_email(subject, build_html(results, timestamp), build_plain_text(results, timestamp),
-                 {"send": True})
+    chart = history_chart(history, now.strftime("%Y-%m-%d"))
+    _write_email(subject, build_html(results, timestamp, chart=chart),
+                 build_plain_text(results, timestamp, chart=chart), {"send": True})
+    if chart["png"]:
+        with open(os.path.join(EMAIL_DIR, CHART_FILE), "wb") as f:
+            f.write(chart["png"])
     print(f"Generated email: {subject}")
 
 
@@ -502,12 +604,23 @@ def cmd_send():
     with open(os.path.join(EMAIL_DIR, "body.txt"), encoding="utf-8") as f:
         text_body = f.read()
 
-    msg = MIMEMultipart("alternative")
+    body = MIMEMultipart("alternative")
+    body.attach(MIMEText(text_body, "plain", "utf-8"))
+    body.attach(MIMEText(html_body, "html", "utf-8"))
+    msg = body
+    chart_path = os.path.join(EMAIL_DIR, CHART_FILE)  # EMAIL_DIR is emptied by every generate
+    if os.path.exists(chart_path):
+        # "related" lets <img src="cid:aqichart"> find the image.
+        msg = MIMEMultipart("related")
+        msg.attach(body)
+        with open(chart_path, "rb") as f:
+            image = MIMEImage(f.read(), "png")
+        image.add_header("Content-ID", "<aqichart>")
+        image.add_header("Content-Disposition", "inline", filename="bieu-do.png")
+        msg.attach(image)
     msg["Subject"] = subject
     msg["From"] = GMAIL_ADDRESS
     msg["To"] = AIR_QUALITY_RECIPIENT
-    msg.attach(MIMEText(text_body, "plain", "utf-8"))
-    msg.attach(MIMEText(html_body, "html", "utf-8"))
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as server:
         server.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
         server.send_message(msg)
