@@ -5,6 +5,7 @@ answers from Open-Meteo and WAQI in tests/fixtures/.
 """
 import json
 import os
+import smtplib
 import sys
 import tempfile
 import unittest
@@ -216,7 +217,7 @@ class Email(unittest.TestCase):
                 with mock.patch.object(bot, "GMAIL_ADDRESS", "a@example.com"), \
                         mock.patch.object(bot, "GMAIL_APP_PASSWORD", "x"), \
                         mock.patch.object(bot, "AIR_QUALITY_RECIPIENT", "b@example.com"), \
-                        mock.patch.object(bot.smtplib, "SMTP_SSL") as smtp:
+                        mock.patch.object(smtplib, "SMTP_SSL") as smtp:
                     bot.cmd_send()
                 smtp.assert_not_called()
                 self.assertFalse(os.path.exists("latest.json"))
@@ -233,7 +234,7 @@ class Email(unittest.TestCase):
                 with mock.patch.object(bot, "GMAIL_ADDRESS", "a@example.com"), \
                         mock.patch.object(bot, "GMAIL_APP_PASSWORD", "x"), \
                         mock.patch.object(bot, "AIR_QUALITY_RECIPIENT", "b@example.com"), \
-                        mock.patch.object(bot.smtplib, "SMTP_SSL") as smtp:
+                        mock.patch.object(smtplib, "SMTP_SSL") as smtp:
                     bot.cmd_send()
                 server = smtp.return_value.__enter__.return_value
                 msg = server.send_message.call_args[0][0]

@@ -5,6 +5,7 @@ The AQI history file and the chart in the email.
 import contextlib
 import io
 import os
+import smtplib
 import sys
 import tempfile
 import unittest
@@ -88,7 +89,7 @@ class HistoryTest(unittest.TestCase):
         with mock.patch.object(bot, "GMAIL_ADDRESS", "a@example.com"), \
                 mock.patch.object(bot, "GMAIL_APP_PASSWORD", "x"), \
                 mock.patch.object(bot, "AIR_QUALITY_RECIPIENT", "b@example.com"), \
-                mock.patch.object(bot.smtplib, "SMTP_SSL") as smtp:
+                mock.patch.object(smtplib, "SMTP_SSL") as smtp:
             bot.cmd_send()
         msg = smtp.return_value.__enter__.return_value.send_message.call_args[0][0]
         self.assertEqual(msg.get_content_type(), "multipart/related")

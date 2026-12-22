@@ -50,19 +50,15 @@ ENVIRONMENT
 import csv
 import json
 import os
-import smtplib
-import ssl
 import sys
-import time
 from datetime import datetime, timezone
-from email.mime.image import MIMEImage
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 from html import escape
 
 import requests
 
 import botchart
+
+import botkit
 
 SCRIPT_VERSION = "1.0"
 USER_AGENT = "air-quality-emailer/1.0 (personal morning alert)"
@@ -151,21 +147,11 @@ def level_for(aqi):
 # --- Fetching --------------------------------------------------------------
 
 def http_get_json(url, params=None, timeout=20, attempts=2):
-    """GET a JSON document, retrying once on a network error or 5xx."""
-    last_error = None
-    for attempt in range(attempts):
-        try:
-            resp = requests.get(url, params=params, timeout=timeout,
-                                headers={"User-Agent": USER_AGENT})
-            if resp.status_code >= 500:
-                raise requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
-            resp.raise_for_status()
-            return resp.json()
-        except (requests.RequestException, ValueError) as e:
-            last_error = e
-            if attempt + 1 < attempts:
-                time.sleep(3)
-    raise last_error
+    """GET a JSON document, retrying once on a network error or an HTTP
+    error answer. (The retry loop is botkit.http_get, shared by all the bots.)"""
+    return botkit.http_get(url, params=params, headers={"User-Agent": USER_AGENT}, timeout=timeout,
+                           attempts=attempts, wait=lambda attempt, resp: 3,
+                           retry_status=lambda status: True).json()
 
 
 def _number(value):
@@ -597,33 +583,18 @@ def cmd_send():
         if not json.load(f).get("send"):
             print("Nothing to send this run.")
             return
-    with open(os.path.join(EMAIL_DIR, "subject.txt"), encoding="utf-8") as f:
-        subject = f.read()
-    with open(os.path.join(EMAIL_DIR, "body.html"), encoding="utf-8") as f:
-        html_body = f.read()
-    with open(os.path.join(EMAIL_DIR, "body.txt"), encoding="utf-8") as f:
-        text_body = f.read()
+    draft = botkit.read_draft(EMAIL_DIR)
+    subject, text_body = draft["subject"], draft["text"]
 
-    body = MIMEMultipart("alternative")
-    body.attach(MIMEText(text_body, "plain", "utf-8"))
-    body.attach(MIMEText(html_body, "html", "utf-8"))
-    msg = body
+    images = []
     chart_path = os.path.join(EMAIL_DIR, CHART_FILE)  # EMAIL_DIR is emptied by every generate
     if os.path.exists(chart_path):
         # "related" lets <img src="cid:aqichart"> find the image.
-        msg = MIMEMultipart("related")
-        msg.attach(body)
         with open(chart_path, "rb") as f:
-            image = MIMEImage(f.read(), "png")
-        image.add_header("Content-ID", "<aqichart>")
-        image.add_header("Content-Disposition", "inline", filename="bieu-do.png")
-        msg.attach(image)
-    msg["Subject"] = subject
-    msg["From"] = GMAIL_ADDRESS
-    msg["To"] = AIR_QUALITY_RECIPIENT
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as server:
-        server.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
-        server.send_message(msg)
+            images.append(("aqichart", f.read(), "bieu-do.png"))
+    msg = botkit.build_email(subject, GMAIL_ADDRESS, AIR_QUALITY_RECIPIENT, text_body, draft["html"],
+                             charset="utf-8", inline_images=images)
+    botkit.send_email(msg, GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
     print("Sent!")
 
     with open(LAST_EMAIL_FILE, "w", encoding="utf-8") as f:
