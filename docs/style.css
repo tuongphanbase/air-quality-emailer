@@ -23,3 +23,16 @@ main{max-width:1000px;margin:0 auto;padding:20px 24px 48px;}
 .city-err{margin:0;color:var(--warning);font-size:14px;}
 .foot{margin:16px 0 0;font-size:12px;color:var(--text-secondary);line-height:1.5;}
 @media (max-width:760px){ .cities{grid-template-columns:1fr;} }
+.history{margin-top:24px;}
+.section-title{font-size:16px;font-weight:600;margin:0 0 12px;}
+.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.chart{padding:14px 16px;}
+.chart h3{margin:0 0 4px;font-size:15px;}
+.chart-sum{margin:0 0 8px;font-size:13px;color:var(--text-secondary);line-height:1.45;}
+.chart svg{display:block;width:100%;height:auto;overflow:visible;}
+.chart svg text{fill:var(--text-secondary);font-size:11px;font-family:inherit;}
+.chart .grid{stroke:var(--border);stroke-width:1;}
+.chart .line{fill:none;stroke:var(--text);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}
+.chart .band{opacity:.16;}
+.chart .forecast{stroke-dasharray:3 3;}
+@media (max-width:760px){ .history-grid{grid-template-columns:1fr;} }

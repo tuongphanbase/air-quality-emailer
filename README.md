@@ -68,7 +68,9 @@ Actions -> Variables):
   emailer-dashboard's warning check (`status` is `ok` or `source failed`)
 - `aqi_history.csv`: the highest AQI of each day (6h to 21h) per city, also on
   mornings without an email. Always from Open-Meteo, even with a WAQI token, so
-  the days can be compared. Read by emailer-dashboard's morning summary
+  the days can be compared. Read by emailer-dashboard's morning summary and
+  by the status page's "Những ngày qua" charts (the Pages workflow copies it
+  into `docs/` on every deploy, the last 90 days as in the email)
 - `latest.json`: the last email sent (subject, text, time), for the
   dashboard's "last email" line
 

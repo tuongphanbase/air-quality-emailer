@@ -43,6 +43,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # The page's "Những ngày qua" charts read the AQI history the bot keeps
+      # at the repo root (the same data as the chart in the email).
+      - name: Copy the AQI history next to the page
+        run: cp aqi_history.csv docs/aqi_history.csv
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
