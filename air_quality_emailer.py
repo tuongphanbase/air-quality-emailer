@@ -558,6 +558,7 @@ def cmd_generate():
         with open(os.path.join(EMAIL_DIR, "meta.json"), "w") as f:
             json.dump({"send": False}, f)
         print("Air is fine in every city - no email this morning.")
+        botkit.mark_daily_done()  # today's check is done; an unread source is retried instead
         return
 
     timestamp = now.strftime("%H:%M %d/%m/%Y")
@@ -598,6 +599,7 @@ def cmd_send():
                              charset="utf-8", inline_images=images)
     botkit.send_email(msg, GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
     print("Sent!")
+    botkit.mark_daily_done()
 
     with open(LAST_EMAIL_FILE, "w", encoding="utf-8") as f:
         json.dump({"subject": subject, "preview": text_body[:1500],

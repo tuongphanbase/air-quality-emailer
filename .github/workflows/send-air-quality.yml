@@ -2,9 +2,15 @@ name: Send Air Quality Alert
 
 on:
   schedule:
-    # 23:17 UTC = 6:17 AM in Vietnam (UTC+7). Cron is always UTC; a few
-    # minutes past the hour because GitHub delays top-of-the-hour runs most.
+    # From 23:17 UTC = 6:17 AM in Vietnam (UTC+7). GitHub starts scheduled
+    # runs hours late or drops them, so several morning times are listed;
+    # the first scheduled run from 6:00 (Vietnam time) that reads the air
+    # does the day's check, and state/daily_done.json makes the rest skip.
     - cron: "17 23 * * *"
+    - cron: "47 23 * * *"
+    - cron: "17 0 * * *"
+    - cron: "47 0 * * *"
+    - cron: "17 1 * * *"
   workflow_dispatch: {}   # lets you trigger it manually from the Actions tab
 
 permissions:
@@ -34,7 +40,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Is today's check due?
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python -c "import botkit; botkit.github_output_daily_due(6)"
+          else
+            echo "due=true" >> "$GITHUB_OUTPUT"   # a manual run always runs
+          fi
+
       - name: Generate email
+        if: steps.due.outputs.due == 'true'
         env:
           PYTHONUNBUFFERED: "1"
           WAQI_TOKEN: ${{ secrets.WAQI_TOKEN }}
@@ -47,11 +63,11 @@ jobs:
         run: python air_quality_emailer.py generate
 
       - name: Warn that the Gmail secrets are missing
-        if: env.HAS_GMAIL != 'true'
+        if: steps.due.outputs.due == 'true' && env.HAS_GMAIL != 'true'
         run: echo "::warning::GMAIL_ADDRESS / GMAIL_APP_PASSWORD / AIR_QUALITY_RECIPIENT secrets are not set, so no email was sent. Add them in Settings -> Secrets and variables -> Actions."
 
       - name: Send email
-        if: env.HAS_GMAIL == 'true'
+        if: steps.due.outputs.due == 'true' && env.HAS_GMAIL == 'true'
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -63,7 +79,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in docs/latest.json latest.json aqi_history.csv; do
+          for f in docs/latest.json latest.json aqi_history.csv state/daily_done.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then

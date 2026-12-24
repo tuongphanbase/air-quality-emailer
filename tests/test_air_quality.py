@@ -182,6 +182,15 @@ class Decision(unittest.TestCase):
         self.assertFalse(meta["send"])
         self.assertEqual(status["status"], "source failed")
 
+    def test_the_day_is_done_only_when_the_air_was_read(self):
+        with mock.patch.object(bot.botkit, "mark_daily_done") as done:
+            self.run_generate([(bot.CITIES[0], reading(70, 90), None), (bot.CITIES[1], reading(40, 55), None)])
+        self.assertTrue(done.called)  # clean air: today's check is done
+        with mock.patch.object(bot.botkit, "mark_daily_done") as done:
+            self.run_generate([(c, None, "Open-Meteo: down") for c in bot.CITIES])
+            self.run_generate([(bot.CITIES[0], reading(170), None), (bot.CITIES[1], reading(40), None)])
+        self.assertFalse(done.called)  # a failed read is retried; an email is marked once sent
+
     def test_one_city_failing_still_sends_the_other(self):
         meta, status, _ = self.run_generate([(bot.CITIES[0], reading(170), None),
                                              (bot.CITIES[1], None, "Open-Meteo: down")])
