@@ -7,12 +7,12 @@
     {
       "id": "hanoi",
       "name": "Hà Nội",
-      "aqi": 85,
-      "pm25": 10.8,
-      "pm10": 10.8,
-      "time": "2026-12-25T10:00",
-      "peak": 85,
-      "peak_time": "2026-12-25T10:00",
+      "aqi": 76,
+      "pm25": 35.3,
+      "pm10": 37.4,
+      "time": "2026-12-26T09:00",
+      "peak": 86,
+      "peak_time": "2026-12-26T21:00",
       "source": "Open-Meteo (CAMS)",
       "station": null,
       "level": "Trung bình",
@@ -21,17 +21,17 @@
     {
       "id": "hcm",
       "name": "TP.HCM",
-      "aqi": 78,
-      "pm25": 24.4,
-      "pm10": 28.2,
-      "time": "2026-12-25T10:00",
-      "peak": 78,
-      "peak_time": "2026-12-25T10:00",
+      "aqi": 95,
+      "pm25": 20.2,
+      "pm10": 21.0,
+      "time": "2026-12-26T09:00",
+      "peak": 95,
+      "peak_time": "2026-12-26T09:00",
       "source": "Open-Meteo (CAMS)",
       "station": null,
       "level": "Trung bình",
       "bad": false
     }
   ],
-  "updated_at": "2026-12-25T03:03:48+00:00"
+  "updated_at": "2026-12-26T02:58:15+00:00"
 }
