@@ -1,37 +1,37 @@
 {
   "repo": "air-quality-emailer",
   "status": "ok",
-  "email_due": false,
+  "email_due": true,
   "threshold": 101,
   "cities": [
     {
       "id": "hanoi",
       "name": "Hà Nội",
-      "aqi": 86,
-      "pm25": 20.8,
-      "pm10": 21.4,
-      "time": "2026-12-27T09:00",
-      "peak": 92,
-      "peak_time": "2026-12-27T21:00",
+      "aqi": 173,
+      "pm25": 48.8,
+      "pm10": 50.8,
+      "time": "2026-12-28T09:00",
+      "peak": 173,
+      "peak_time": "2026-12-28T09:00",
       "source": "Open-Meteo (CAMS)",
       "station": null,
-      "level": "Trung bình",
-      "bad": false
+      "level": "Xấu",
+      "bad": true
     },
     {
       "id": "hcm",
       "name": "TP.HCM",
-      "aqi": 60,
-      "pm25": 14.1,
-      "pm10": 15.0,
-      "time": "2026-12-27T09:00",
-      "peak": 90,
-      "peak_time": "2026-12-27T18:00",
+      "aqi": 78,
+      "pm25": 28.6,
+      "pm10": 31.1,
+      "time": "2026-12-28T09:00",
+      "peak": 94,
+      "peak_time": "2026-12-28T19:00",
       "source": "Open-Meteo (CAMS)",
       "station": null,
       "level": "Trung bình",
       "bad": false
     }
   ],
-  "updated_at": "2026-12-27T02:33:24+00:00"
+  "updated_at": "2026-12-28T02:51:39+00:00"
 }
