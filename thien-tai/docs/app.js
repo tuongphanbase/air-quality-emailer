@@ -101,6 +101,7 @@ async function load(){
   if(!data){
     document.getElementById('state').textContent = 'Chưa có dữ liệu';
     document.getElementById('findings').innerHTML = '<li class="empty">Bot chưa chạy lần nào.</li>';
+    showMap({});
     return;
   }
   showFacts(data);
