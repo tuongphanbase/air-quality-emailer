@@ -5,13 +5,17 @@ on:
   # The bot commits docs/latest.json with [skip ci], which does not start
   # the push trigger, so redeploy after each run to show the new status.
   workflow_run:
-    workflows: ["Send Air Quality Alert"]
+    workflows: ["Send Air Quality Alert", "Send Disaster Alerts"]
     types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
+# Both bots' runs start a deploy; one at a time, so two never collide.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   # Skip the deploy (instead of failing and emailing a failure notice) while
   # GitHub Pages is not turned on: Settings -> Pages -> Source: GitHub Actions.
@@ -47,6 +51,9 @@ jobs:
       # at the repo root (the same data as the chart in the email).
       - name: Copy the AQI history next to the page
         run: cp aqi_history.csv docs/aqi_history.csv
+      # The disaster alert bot (thien-tai/) is published at /thien-tai/ of this site.
+      - name: Copy the disaster alert page
+        run: cp -r thien-tai/docs docs/thien-tai
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs

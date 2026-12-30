@@ -1,0 +1,82 @@
+name: Send Disaster Alerts
+
+on:
+  schedule:
+    # Every three hours from 22:23 UTC = 5:23 in Vietnam (UTC+7), so the run
+    # before the 7:00 morning summary has fresh news and a storm is seen
+    # within a few hours. GitHub may start a scheduled run late or skip one;
+    # the next run catches up, and an alert already emailed is not sent again
+    # (state/alerted.json).
+    - cron: "23 22,1,4,7,10,13,16,19 * * *"
+  workflow_dispatch: {}   # lets you start it by hand from the Actions tab
+
+permissions:
+  contents: write   # commit docs/latest.json, docs/digest.json, state/ and river_thresholds.json
+
+concurrency:
+  group: send-disaster-alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    # The bot lives in the thien-tai/ folder of this repo for now.
+    defaults:
+      run:
+        working-directory: thien-tai
+    # The first run also computes the rivers' flood levels (one request per river).
+    timeout-minutes: 20
+    env:
+      # Without the Gmail secrets the Send step is skipped (with a warning):
+      # the morning summary section and the status page still update.
+      HAS_GMAIL: ${{ secrets.GMAIL_ADDRESS != '' && secrets.GMAIL_APP_PASSWORD != '' && (secrets.THIEN_TAI_RECIPIENT != '' || secrets.AIR_QUALITY_RECIPIENT != '') }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Read the sources
+        env:
+          PYTHONUNBUFFERED: "1"
+          # Optional settings: add them as repository Variables to override.
+          URGENT_KINDS: ${{ vars.URGENT_KINDS }}
+          RAIN_URGENT_MM: ${{ vars.RAIN_URGENT_MM }}
+          RIVER_URGENT_RP: ${{ vars.RIVER_URGENT_RP }}
+          STORM_URGENT_KM: ${{ vars.STORM_URGENT_KM }}
+          TIMEZONE: "Asia/Ho_Chi_Minh"
+        run: python thien_tai.py generate
+
+      - name: Warn that the Gmail secrets are missing
+        if: env.HAS_GMAIL != 'true'
+        run: echo "::warning::GMAIL_ADDRESS / GMAIL_APP_PASSWORD / THIEN_TAI_RECIPIENT (or AIR_QUALITY_RECIPIENT) secrets are not set, so urgent alerts are not emailed. The morning summary still gets the section. Add them in Settings -> Secrets and variables -> Actions."
+
+      - name: Send urgent alert
+        if: env.HAS_GMAIL == 'true'
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # Until it has a secret of its own, alerts go where the air-quality alerts go.
+          THIEN_TAI_RECIPIENT: ${{ secrets.THIEN_TAI_RECIPIENT || secrets.AIR_QUALITY_RECIPIENT }}
+          TIMEZONE: "Asia/Ho_Chi_Minh"
+        run: python thien_tai.py send
+
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for f in docs/latest.json docs/digest.json state/alerted.json state/flood.json river_thresholds.json latest.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update disaster alerts [skip ci]"
+            git pull -q --rebase origin "$GITHUB_REF_NAME"
+            git push -q origin "HEAD:$GITHUB_REF_NAME"
+          fi

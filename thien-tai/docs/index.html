@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cảnh báo thiên tai</title>
+<script>
+  // Same light/dark choice as the other tuongphanbase pages, else the system's.
+  (function(){
+    let t = null; try{ t = localStorage.getItem('fleet_theme'); }catch(e){}
+    document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  })();
+</script>
+<link rel="stylesheet" href="/emailer-dashboard/theme.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-name" href="/emailer-dashboard/">tuongphanbase</a>
+  <nav class="appbar-tabs" aria-label="Trang">
+    <a href="/emailer-dashboard/">Bot</a>
+    <a href="/emailer-dashboard/prices.html">Giá hôm nay</a>
+    <a href="/emailer-dashboard/projects.html">Dự án</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Cảnh báo thiên tai</h1>
+      <div class="page-sub">Bão, lũ các sông lớn, mưa lớn, rét hại, nắng nóng, gió mạnh và động đất ở Việt Nam.</div>
+    </div>
+    <a class="btn" href="https://github.com/tuongphanbase/air-quality-emailer/tree/main/thien-tai">Mã nguồn</a>
+  </div>
+  <section class="panel" aria-label="Lần chạy gần nhất">
+    <dl class="facts">
+      <div><dt>Trạng thái</dt><dd><span class="tag" id="state">Đang tải…</span></dd></div>
+      <div><dt>Email gấp lượt này</dt><dd id="email">—</dd></div>
+      <div><dt>Cập nhật</dt><dd id="updated">—</dd></div>
+      <div><dt>Lịch chạy</dt><dd>3 giờ một lần, từ 05:23 (giờ Việt Nam)</dd></div>
+    </dl>
+    <p class="note" id="sourceNote" hidden></p>
+    <p class="disclaimer">Đây là cảnh báo tham khảo từ mô hình và nguồn quốc tế, không thay tin chính thức.
+      Hãy theo dõi tin của <a href="https://nchmf.gov.vn/">Trung tâm Dự báo khí tượng thủy văn quốc gia</a> và chính quyền địa phương.</p>
+  </section>
+
+  <section class="block" aria-labelledby="findingsTitle">
+    <h2 class="section-title" id="findingsTitle">Cảnh báo đang có</h2>
+    <ul class="findings" id="findings"></ul>
+  </section>
+
+  <section class="block" aria-labelledby="mapTitle">
+    <h2 class="section-title" id="mapTitle">Bản đồ</h2>
+    <div class="panel map" id="map"></div>
+    <p class="foot">Chấm đỏ: nguy hiểm, cam: cảnh báo, xám: theo dõi. Chấm xanh nhỏ là điểm đo sông.</p>
+  </section>
+
+  <section class="block" aria-labelledby="riversTitle">
+    <h2 class="section-title" id="riversTitle">Lưu lượng các sông lớn</h2>
+    <div class="rivers" id="rivers"></div>
+    <p class="foot" id="riversNote">30 ngày qua (nét liền) và dự báo 7 ngày (nét đứt, vùng nhạt là mức cao nhất trong các kịch bản dự báo),
+      theo mô hình GloFAS qua Open-Meteo, m³/s. Mức lũ 2, 5, 20 năm tính từ số liệu 2015 đến 2024 của chính mô hình,
+      không phải mức báo động chính thức theo mực nước.</p>
+  </section>
+
+  <section class="block" aria-labelledby="weatherTitle">
+    <h2 class="section-title" id="weatherTitle">Dự báo 3 ngày</h2>
+    <div class="panel table-wrap"><table class="weather" id="weather"></table></div>
+    <p class="foot">Cao nhất / thấp nhất (°C), mưa trong ngày (mm), gió giật từ 50 km/h. Mưa to từ 50 mm, rất to từ 100 mm;
+      nắng nóng từ 35°C; rét đậm khi nhiệt độ trung bình ngày từ 15°C trở xuống, rét hại từ 13°C (không tính Đà Lạt).</p>
+  </section>
+
+  <p class="foot" id="foot">Nguồn: Open-Meteo (GloFAS, Copernicus), GDACS, USGS. Bản đồ: © OpenStreetMap.</p>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
