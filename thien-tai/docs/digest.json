@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-30T15:19:23+00:00",
+  "note": "Cảnh báo tham khảo từ mô hình và nguồn quốc tế, không thay tin chính thức của Trung tâm Dự báo KTTV quốc gia.",
+  "link": [
+    "Bản đồ và biểu đồ",
+    "https://tuongphanbase.github.io/air-quality-emailer/thien-tai/"
+  ],
+  "blocks": [
+    {
+      "type": "lines",
+      "lines": [
+        "- Rét đậm hôm nay: Hà Giang 13,2°C, Lào Cai 14,0°C, Lạng Sơn 14,9°C",
+        "- Rét đậm ngày 01/01: Lạng Sơn 14,6°C"
+      ]
+    },
+    {
+      "type": "lines",
+      "lines": [
+        "1 sông lớn đều dưới mức lũ trong 7 ngày tới."
+      ]
+    }
+  ],
+  "items": [],
+  "text": [
+    "- Rét đậm hôm nay: Hà Giang 13,2°C, Lào Cai 14,0°C, Lạng Sơn 14,9°C",
+    "- Rét đậm ngày 01/01: Lạng Sơn 14,6°C"
+  ]
+}
