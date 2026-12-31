@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:14:02+00:00",
+  "generated_at": "2026-12-31T02:48:45+00:00",
   "note": "Cảnh báo tham khảo từ mô hình và nguồn quốc tế, không thay tin chính thức của Trung tâm Dự báo KTTV quốc gia.",
   "link": [
     "Bản đồ và biểu đồ",
@@ -9,9 +9,10 @@
     {
       "type": "lines",
       "lines": [
-        "- Rét đậm ngày mai: Lạng Sơn 14,5°C",
+        "- Rét hại ngày 02/01: Lạng Sơn 12,9°C",
+        "- Rét đậm ngày mai: Cao Bằng 14,5°C, Lạng Sơn 14,3°C",
         "- Gió giật cấp 8 ngày 02/01: Phan Thiết 64 km/h",
-        "- Rét đậm ngày 02/01: Cao Bằng 14,4°C, Lạng Sơn 13,3°C"
+        "- Rét đậm ngày 02/01: Cao Bằng 13,6°C"
       ]
     },
     {
@@ -23,8 +24,9 @@
   ],
   "items": [],
   "text": [
-    "- Rét đậm ngày mai: Lạng Sơn 14,5°C",
+    "- Rét hại ngày 02/01: Lạng Sơn 12,9°C",
+    "- Rét đậm ngày mai: Cao Bằng 14,5°C, Lạng Sơn 14,3°C",
     "- Gió giật cấp 8 ngày 02/01: Phan Thiết 64 km/h",
-    "- Rét đậm ngày 02/01: Cao Bằng 14,4°C, Lạng Sơn 13,3°C"
+    "- Rét đậm ngày 02/01: Cao Bằng 13,6°C"
   ]
 }
