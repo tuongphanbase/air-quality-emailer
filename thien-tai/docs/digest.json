@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T12:55:00+00:00",
+  "generated_at": "2027-01-01T20:53:54+00:00",
   "note": "Cảnh báo tham khảo từ mô hình và nguồn quốc tế, không thay tin chính thức của Trung tâm Dự báo KTTV quốc gia.",
   "link": [
     "Bản đồ và biểu đồ",
@@ -9,10 +9,10 @@
     {
       "type": "lines",
       "lines": [
-        "- Rét đậm hôm nay: Cao Bằng 15,0°C, Lạng Sơn 14,7°C",
-        "- Gió giật cấp 8 ngày mai: Phan Thiết 65 km/h",
-        "- Rét đậm ngày mai: Cao Bằng 14,6°C, Lạng Sơn 13,6°C",
-        "- Rét đậm ngày 03/01: Lào Cai 13,9°C, Lạng Sơn 14,2°C"
+        "- Rét hại ngày 04/01: Lào Cai 12,9°C, Lạng Sơn 13,0°C",
+        "- Rét đậm hôm nay: Cao Bằng 14,8°C, Lạng Sơn 13,1°C, Sơn La 14,8°C",
+        "- Rét đậm ngày mai: Lào Cai 13,6°C, Lạng Sơn 13,8°C, Sơn La 14,3°C",
+        "- Rét đậm ngày 04/01: Cao Bằng 13,6°C"
       ]
     },
     {
@@ -24,9 +24,9 @@
   ],
   "items": [],
   "text": [
-    "- Rét đậm hôm nay: Cao Bằng 15,0°C, Lạng Sơn 14,7°C",
-    "- Gió giật cấp 8 ngày mai: Phan Thiết 65 km/h",
-    "- Rét đậm ngày mai: Cao Bằng 14,6°C, Lạng Sơn 13,6°C",
-    "- Rét đậm ngày 03/01: Lào Cai 13,9°C, Lạng Sơn 14,2°C"
+    "- Rét hại ngày 04/01: Lào Cai 12,9°C, Lạng Sơn 13,0°C",
+    "- Rét đậm hôm nay: Cao Bằng 14,8°C, Lạng Sơn 13,1°C, Sơn La 14,8°C",
+    "- Rét đậm ngày mai: Lào Cai 13,6°C, Lạng Sơn 13,8°C, Sơn La 14,3°C",
+    "- Rét đậm ngày 04/01: Cao Bằng 13,6°C"
   ]
 }
