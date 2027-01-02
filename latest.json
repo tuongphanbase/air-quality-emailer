@@ -1,5 +1,5 @@
 {
-  "subject": "Không khí xấu: Hà Nội AQI 111 (Kém) - 01/01/2027",
-  "preview": "Chất lượng không khí lúc 10:48 01/01/2027\n\nHà Nội: AQI 111 (Kém)\n  PM2.5 34 µg/m³ · Cao nhất hôm nay lúc 10h: 111 (Kém)\n  - Trẻ nhỏ, người già, phụ nữ mang thai và người có bệnh tim phổi nên đeo khẩu trang khi ra ngoài và giảm vận động mạnh ngoài trời.\n  - Đi xe máy đường dài thì nên đeo khẩu trang.\n\nTP.HCM: AQI 77 (Trung bình)\n  PM2.5 22 µg/m³ · Cao nhất hôm nay lúc 18h: 89 (Trung bình)\n  - Người rất nhạy cảm với ô nhiễm nên hạn chế vận động mạnh ngoài trời lâu.\n\nAQI cao nhất mỗi ngày:\n- Hà Nội: 140, từ 03/10 (thấp nhất 54, cao nhất 213)\n- TP.HCM: 89, từ 03/10 (thấp nhất 60, cao nhất 172)\n\nEmail này chỉ gửi khi AQI (thang US) của một thành phố từ 101 trở lên.\nNguồn: Open-Meteo (CAMS). Open-Meteo dùng dữ liệu CAMS (Copernicus).",
-  "sent_at": "2027-01-01T03:48:34+00:00"
+  "subject": "Không khí xấu: Hà Nội AQI 145 (Kém) - 02/01/2027",
+  "preview": "Chất lượng không khí lúc 10:28 02/01/2027\n\nHà Nội: AQI 128 (Kém)\n  PM2.5 55 µg/m³ · Cao nhất hôm nay lúc 18h: 145 (Kém)\n  - Trẻ nhỏ, người già, phụ nữ mang thai và người có bệnh tim phổi nên đeo khẩu trang khi ra ngoài và giảm vận động mạnh ngoài trời.\n  - Đi xe máy đường dài thì nên đeo khẩu trang.\n\nTP.HCM: AQI 80 (Trung bình)\n  PM2.5 22 µg/m³ · Cao nhất hôm nay lúc 10h: 80 (Trung bình)\n  - Người rất nhạy cảm với ô nhiễm nên hạn chế vận động mạnh ngoài trời lâu.\n\nAQI cao nhất mỗi ngày:\n- Hà Nội: 145, từ 04/10 (thấp nhất 54, cao nhất 213)\n- TP.HCM: 80, từ 04/10 (thấp nhất 60, cao nhất 172)\n\nEmail này chỉ gửi khi AQI (thang US) của một thành phố từ 101 trở lên.\nNguồn: Open-Meteo (CAMS). Open-Meteo dùng dữ liệu CAMS (Copernicus).",
+  "sent_at": "2027-01-02T03:28:22+00:00"
 }
