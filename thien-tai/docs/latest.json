@@ -4,7 +4,8 @@
   "email_due": false,
   "sources": {
     "flood": {
-      "ok": true
+      "ok": true,
+      "cached": true
     },
     "weather": {
       "ok": true
@@ -29,7 +30,7 @@
     "river_urgent_rp": 5,
     "storm_urgent_km": 600.0
   },
-  "updated_at": "2027-01-01T20:53:45+00:00",
+  "updated_at": "2027-01-02T02:43:51+00:00",
   "today": "2027-01-02",
   "rivers": [
     {
@@ -2679,26 +2680,26 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 17.5,
-          "tmin": 14.8,
+          "tmax": 17.1,
+          "tmin": 14.7,
           "tmean": 16.0,
           "rain": 0.0,
-          "gust": 25.6
+          "gust": 26.3
         },
         {
           "date": "2027-01-03",
-          "tmax": 17.5,
+          "tmax": 17.6,
           "tmin": 13.4,
-          "tmean": 15.3,
+          "tmean": 15.4,
           "rain": 0.0,
-          "gust": 20.5
+          "gust": 20.2
         },
         {
           "date": "2027-01-04",
-          "tmax": 19.8,
-          "tmin": 12.2,
-          "tmean": 15.9,
-          "rain": 0.8,
+          "tmax": 19.7,
+          "tmin": 12.3,
+          "tmean": 15.8,
+          "rain": 0.9,
           "gust": 23.8
         }
       ]
@@ -2712,27 +2713,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 18.5,
-          "tmin": 14.1,
-          "tmean": 16.3,
+          "tmax": 18.6,
+          "tmin": 14.8,
+          "tmean": 16.5,
           "rain": 0.0,
-          "gust": 20.2
+          "gust": 20.5
         },
         {
           "date": "2027-01-03",
-          "tmax": 19.2,
-          "tmin": 13.9,
-          "tmean": 15.9,
+          "tmax": 19.3,
+          "tmin": 14.0,
+          "tmean": 16.0,
           "rain": 0.0,
-          "gust": 12.2
+          "gust": 13.3
         },
         {
           "date": "2027-01-04",
-          "tmax": 20.2,
+          "tmax": 20.7,
           "tmin": 13.0,
-          "tmean": 16.5,
-          "rain": 0.6,
-          "gust": 23.4
+          "tmean": 16.6,
+          "rain": 0.2,
+          "gust": 30.6
         }
       ]
     },
@@ -2745,26 +2746,26 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 18.9,
-          "tmin": 13.2,
-          "tmean": 16.7,
+          "tmax": 19.0,
+          "tmin": 14.0,
+          "tmean": 16.9,
+          "rain": 0.0,
+          "gust": 20.2
+        },
+        {
+          "date": "2027-01-03",
+          "tmax": 19.2,
+          "tmin": 13.6,
+          "tmean": 15.9,
           "rain": 0.0,
           "gust": 19.8
         },
         {
-          "date": "2027-01-03",
-          "tmax": 19.3,
-          "tmin": 13.1,
-          "tmean": 15.7,
-          "rain": 0.0,
-          "gust": 16.6
-        },
-        {
           "date": "2027-01-04",
-          "tmax": 19.7,
-          "tmin": 13.3,
-          "tmean": 16.4,
-          "rain": 0.4,
+          "tmax": 19.3,
+          "tmin": 13.5,
+          "tmean": 16.5,
+          "rain": 0.0,
           "gust": 34.2
         }
       ]
@@ -2778,25 +2779,25 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 16.5,
+          "tmax": 17.2,
           "tmin": 14.3,
-          "tmean": 15.3,
-          "rain": 0.2,
-          "gust": 13.0
+          "tmean": 15.4,
+          "rain": 0.3,
+          "gust": 17.3
         },
         {
           "date": "2027-01-03",
-          "tmax": 15.0,
-          "tmin": 12.1,
-          "tmean": 13.6,
+          "tmax": 15.2,
+          "tmin": 12.3,
+          "tmean": 13.9,
           "rain": 0.0,
-          "gust": 13.7
+          "gust": 14.4
         },
         {
           "date": "2027-01-04",
-          "tmax": 14.9,
-          "tmin": 10.6,
-          "tmean": 12.9,
+          "tmax": 15.0,
+          "tmin": 10.8,
+          "tmean": 13.1,
           "rain": 0.3,
           "gust": 16.9
         }
@@ -2811,27 +2812,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 18.9,
-          "tmin": 15.3,
+          "tmax": 18.6,
+          "tmin": 15.5,
           "tmean": 16.8,
           "rain": 0.0,
-          "gust": 23.0
+          "gust": 23.8
         },
         {
           "date": "2027-01-03",
-          "tmax": 18.2,
-          "tmin": 12.8,
-          "tmean": 15.8,
+          "tmax": 18.6,
+          "tmin": 13.1,
+          "tmean": 16.0,
           "rain": 0.0,
-          "gust": 19.8
+          "gust": 19.4
         },
         {
           "date": "2027-01-04",
-          "tmax": 19.3,
-          "tmin": 9.5,
+          "tmax": 19.2,
+          "tmin": 9.6,
           "tmean": 15.3,
-          "rain": 0.9,
-          "gust": 14.8
+          "rain": 1.6,
+          "gust": 15.1
         }
       ]
     },
@@ -2844,27 +2845,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 16.6,
+          "tmax": 16.5,
           "tmin": 13.8,
-          "tmean": 14.8,
+          "tmean": 14.9,
           "rain": 0.0,
-          "gust": 24.8
+          "gust": 25.6
         },
         {
           "date": "2027-01-03",
-          "tmax": 19.8,
-          "tmin": 12.0,
+          "tmax": 19.7,
+          "tmin": 12.1,
           "tmean": 15.3,
           "rain": 0.0,
-          "gust": 22.7
+          "gust": 21.6
         },
         {
           "date": "2027-01-04",
-          "tmax": 15.8,
+          "tmax": 16.4,
           "tmin": 11.1,
-          "tmean": 13.6,
-          "rain": 2.0,
-          "gust": 13.7
+          "tmean": 13.8,
+          "rain": 2.5,
+          "gust": 14.8
         }
       ]
     },
@@ -2877,27 +2878,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 14.0,
-          "tmin": 12.3,
-          "tmean": 13.1,
+          "tmax": 14.2,
+          "tmin": 12.5,
+          "tmean": 13.2,
           "rain": 0.0,
-          "gust": 34.9
+          "gust": 35.6
         },
         {
           "date": "2027-01-03",
-          "tmax": 18.6,
-          "tmin": 10.5,
-          "tmean": 13.8,
+          "tmax": 19.2,
+          "tmin": 10.8,
+          "tmean": 14.2,
           "rain": 0.0,
-          "gust": 28.4
+          "gust": 29.9
         },
         {
           "date": "2027-01-04",
-          "tmax": 16.7,
-          "tmin": 9.7,
-          "tmean": 13.0,
-          "rain": 0.9,
-          "gust": 29.9
+          "tmax": 16.8,
+          "tmin": 9.8,
+          "tmean": 12.9,
+          "rain": 1.0,
+          "gust": 30.2
         }
       ]
     },
@@ -2910,27 +2911,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 22.2,
-          "tmin": 14.5,
-          "tmean": 18.1,
+          "tmax": 20.9,
+          "tmin": 14.9,
+          "tmean": 17.9,
           "rain": 0.0,
-          "gust": 20.9
+          "gust": 21.6
         },
         {
           "date": "2027-01-03",
-          "tmax": 21.6,
-          "tmin": 15.5,
-          "tmean": 17.9,
-          "rain": 0.0,
-          "gust": 18.7
+          "tmax": 21.3,
+          "tmin": 15.1,
+          "tmean": 17.1,
+          "rain": 0.9,
+          "gust": 18.4
         },
         {
           "date": "2027-01-04",
-          "tmax": 25.4,
-          "tmin": 16.4,
-          "tmean": 20.1,
-          "rain": 0.0,
-          "gust": 35.6
+          "tmax": 25.1,
+          "tmin": 15.6,
+          "tmean": 19.7,
+          "rain": 0.1,
+          "gust": 33.1
         }
       ]
     },
@@ -2943,27 +2944,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 16.9,
-          "tmin": 13.0,
-          "tmean": 14.8,
-          "rain": 0.0,
-          "gust": 39.6
+          "tmax": 16.3,
+          "tmin": 13.1,
+          "tmean": 14.5,
+          "rain": 0.3,
+          "gust": 38.2
         },
         {
           "date": "2027-01-03",
-          "tmax": 18.3,
-          "tmin": 11.7,
-          "tmean": 14.3,
-          "rain": 1.3,
-          "gust": 35.3
+          "tmax": 18.0,
+          "tmin": 12.6,
+          "tmean": 14.4,
+          "rain": 0.3,
+          "gust": 37.8
         },
         {
           "date": "2027-01-04",
-          "tmax": 21.6,
-          "tmin": 13.1,
-          "tmean": 16.8,
-          "rain": 0.0,
-          "gust": 42.5
+          "tmax": 21.7,
+          "tmin": 12.7,
+          "tmean": 16.7,
+          "rain": 0.1,
+          "gust": 41.8
         }
       ]
     },
@@ -2976,27 +2977,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 17.7,
-          "tmin": 15.1,
+          "tmax": 17.3,
+          "tmin": 14.8,
           "tmean": 16.4,
           "rain": 0.0,
-          "gust": 19.1
+          "gust": 18.0
         },
         {
           "date": "2027-01-03",
-          "tmax": 18.5,
-          "tmin": 12.2,
-          "tmean": 15.7,
+          "tmax": 19.0,
+          "tmin": 12.4,
+          "tmean": 15.9,
           "rain": 0.0,
-          "gust": 15.8
+          "gust": 17.3
         },
         {
           "date": "2027-01-04",
-          "tmax": 20.0,
+          "tmax": 19.3,
           "tmin": 11.0,
-          "tmean": 15.6,
-          "rain": 0.3,
-          "gust": 20.9
+          "tmean": 15.3,
+          "rain": 0.7,
+          "gust": 14.8
         }
       ]
     },
@@ -3009,27 +3010,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 20.4,
-          "tmin": 14.8,
-          "tmean": 17.5,
+          "tmax": 20.8,
+          "tmin": 14.9,
+          "tmean": 17.7,
           "rain": 0.0,
-          "gust": 29.9
+          "gust": 28.1
         },
         {
           "date": "2027-01-03",
-          "tmax": 19.7,
-          "tmin": 13.1,
+          "tmax": 19.4,
+          "tmin": 13.2,
           "tmean": 16.4,
           "rain": 0.0,
-          "gust": 23.4
+          "gust": 24.8
         },
         {
           "date": "2027-01-04",
-          "tmax": 22.9,
-          "tmin": 11.2,
-          "tmean": 17.2,
-          "rain": 0.6,
-          "gust": 23.4
+          "tmax": 22.5,
+          "tmin": 10.9,
+          "tmean": 17.1,
+          "rain": 0.5,
+          "gust": 27.0
         }
       ]
     },
@@ -3043,26 +3044,26 @@
         {
           "date": "2027-01-02",
           "tmax": 19.4,
-          "tmin": 17.4,
-          "tmean": 18.3,
-          "rain": 7.2,
-          "gust": 37.4
+          "tmin": 17.3,
+          "tmean": 18.2,
+          "rain": 8.4,
+          "gust": 37.1
         },
         {
           "date": "2027-01-03",
-          "tmax": 18.5,
-          "tmin": 14.8,
-          "tmean": 17.1,
-          "rain": 2.2,
-          "gust": 31.7
+          "tmax": 18.6,
+          "tmin": 15.1,
+          "tmean": 17.0,
+          "rain": 1.4,
+          "gust": 28.8
         },
         {
           "date": "2027-01-04",
-          "tmax": 21.9,
-          "tmin": 14.0,
+          "tmax": 21.6,
+          "tmin": 14.4,
           "tmean": 18.3,
-          "rain": 0.5,
-          "gust": 29.5
+          "rain": 1.3,
+          "gust": 29.2
         }
       ]
     },
@@ -3076,26 +3077,26 @@
         {
           "date": "2027-01-02",
           "tmax": 19.6,
-          "tmin": 17.2,
+          "tmin": 17.3,
           "tmean": 18.4,
-          "rain": 10.8,
-          "gust": 32.8
+          "rain": 10.7,
+          "gust": 32.4
         },
         {
           "date": "2027-01-03",
-          "tmax": 18.7,
-          "tmin": 15.4,
-          "tmean": 17.2,
-          "rain": 5.6,
-          "gust": 31.0
+          "tmax": 18.8,
+          "tmin": 15.3,
+          "tmean": 17.3,
+          "rain": 4.3,
+          "gust": 32.0
         },
         {
           "date": "2027-01-04",
-          "tmax": 21.8,
-          "tmin": 15.2,
-          "tmean": 18.8,
+          "tmax": 21.5,
+          "tmin": 16.0,
+          "tmean": 18.9,
           "rain": 0.2,
-          "gust": 26.6
+          "gust": 25.6
         }
       ]
     },
@@ -3108,27 +3109,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 21.4,
+          "tmax": 21.7,
           "tmin": 18.1,
-          "tmean": 19.6,
-          "rain": 12.1,
-          "gust": 44.3
+          "tmean": 19.7,
+          "rain": 14.5,
+          "gust": 43.6
         },
         {
           "date": "2027-01-03",
-          "tmax": 20.6,
-          "tmin": 17.3,
-          "tmean": 19.1,
-          "rain": 8.3,
-          "gust": 45.0
+          "tmax": 20.1,
+          "tmin": 17.5,
+          "tmean": 18.8,
+          "rain": 9.2,
+          "gust": 45.7
         },
         {
           "date": "2027-01-04",
-          "tmax": 23.0,
-          "tmin": 18.5,
-          "tmean": 20.7,
-          "rain": 0.6,
-          "gust": 31.0
+          "tmax": 22.6,
+          "tmin": 18.6,
+          "tmean": 20.4,
+          "rain": 0.4,
+          "gust": 32.0
         }
       ]
     },
@@ -3141,27 +3142,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 21.8,
+          "tmax": 23.5,
           "tmin": 19.8,
-          "tmean": 21.0,
-          "rain": 23.0,
-          "gust": 28.4
+          "tmean": 21.2,
+          "rain": 19.5,
+          "gust": 25.9
         },
         {
           "date": "2027-01-03",
-          "tmax": 21.6,
-          "tmin": 20.0,
-          "tmean": 21.0,
-          "rain": 29.4,
-          "gust": 34.2
+          "tmax": 21.7,
+          "tmin": 19.4,
+          "tmean": 20.9,
+          "rain": 23.3,
+          "gust": 36.4
         },
         {
           "date": "2027-01-04",
-          "tmax": 25.5,
-          "tmin": 18.8,
-          "tmean": 22.1,
-          "rain": 6.4,
-          "gust": 34.2
+          "tmax": 24.9,
+          "tmin": 18.7,
+          "tmean": 21.9,
+          "rain": 4.9,
+          "gust": 37.1
         }
       ]
     },
@@ -3174,27 +3175,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 24.6,
-          "tmin": 20.9,
-          "tmean": 22.1,
-          "rain": 15.5,
-          "gust": 31.3
+          "tmax": 25.1,
+          "tmin": 20.6,
+          "tmean": 22.2,
+          "rain": 18.6,
+          "gust": 31.7
         },
         {
           "date": "2027-01-03",
-          "tmax": 23.4,
+          "tmax": 23.7,
           "tmin": 20.9,
           "tmean": 21.8,
-          "rain": 28.9,
-          "gust": 35.3
+          "rain": 19.3,
+          "gust": 37.4
         },
         {
           "date": "2027-01-04",
-          "tmax": 25.8,
-          "tmin": 20.6,
-          "tmean": 23.2,
-          "rain": 3.8,
-          "gust": 41.4
+          "tmax": 25.7,
+          "tmin": 20.3,
+          "tmean": 23.0,
+          "rain": 1.8,
+          "gust": 39.6
         }
       ]
     },
@@ -3207,27 +3208,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 25.0,
-          "tmin": 21.9,
-          "tmean": 23.2,
-          "rain": 10.4,
-          "gust": 38.9
+          "tmax": 24.6,
+          "tmin": 21.8,
+          "tmean": 22.9,
+          "rain": 13.6,
+          "gust": 33.5
         },
         {
           "date": "2027-01-03",
-          "tmax": 24.1,
-          "tmin": 22.1,
-          "tmean": 22.8,
-          "rain": 10.2,
-          "gust": 44.3
+          "tmax": 23.7,
+          "tmin": 22.0,
+          "tmean": 22.7,
+          "rain": 8.9,
+          "gust": 43.6
         },
         {
           "date": "2027-01-04",
-          "tmax": 25.2,
-          "tmin": 21.5,
-          "tmean": 23.2,
-          "rain": 5.7,
-          "gust": 35.6
+          "tmax": 24.9,
+          "tmin": 21.3,
+          "tmean": 23.1,
+          "rain": 6.4,
+          "gust": 33.1
         }
       ]
     },
@@ -3240,27 +3241,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 26.0,
-          "tmin": 21.8,
-          "tmean": 23.2,
-          "rain": 20.5,
-          "gust": 29.9
+          "tmax": 25.5,
+          "tmin": 21.7,
+          "tmean": 23.1,
+          "rain": 13.9,
+          "gust": 33.1
         },
         {
           "date": "2027-01-03",
-          "tmax": 26.2,
-          "tmin": 21.3,
-          "tmean": 23.0,
-          "rain": 10.7,
-          "gust": 34.9
+          "tmax": 26.1,
+          "tmin": 21.1,
+          "tmean": 22.7,
+          "rain": 15.7,
+          "gust": 36.0
         },
         {
           "date": "2027-01-04",
           "tmax": 26.1,
-          "tmin": 20.9,
-          "tmean": 23.1,
-          "rain": 8.4,
-          "gust": 25.9
+          "tmin": 20.2,
+          "tmean": 22.9,
+          "rain": 6.6,
+          "gust": 28.4
         }
       ]
     },
@@ -3274,26 +3275,26 @@
         {
           "date": "2027-01-02",
           "tmax": 26.6,
-          "tmin": 22.2,
-          "tmean": 23.9,
-          "rain": 8.6,
-          "gust": 42.5
+          "tmin": 21.8,
+          "tmean": 24.0,
+          "rain": 7.9,
+          "gust": 45.0
         },
         {
           "date": "2027-01-03",
-          "tmax": 26.2,
-          "tmin": 22.0,
-          "tmean": 23.3,
-          "rain": 9.9,
-          "gust": 49.7
+          "tmax": 25.9,
+          "tmin": 21.7,
+          "tmean": 23.2,
+          "rain": 12.7,
+          "gust": 45.0
         },
         {
           "date": "2027-01-04",
-          "tmax": 26.5,
-          "tmin": 20.6,
-          "tmean": 23.4,
-          "rain": 3.1,
-          "gust": 42.1
+          "tmax": 26.3,
+          "tmin": 20.2,
+          "tmean": 23.2,
+          "rain": 3.9,
+          "gust": 44.3
         }
       ]
     },
@@ -3306,27 +3307,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 26.6,
-          "tmin": 22.8,
-          "tmean": 24.5,
-          "rain": 10.1,
-          "gust": 50.0
+          "tmax": 26.2,
+          "tmin": 23.0,
+          "tmean": 24.3,
+          "rain": 17.5,
+          "gust": 52.9
         },
         {
           "date": "2027-01-03",
-          "tmax": 26.2,
-          "tmin": 22.4,
-          "tmean": 23.8,
-          "rain": 12.4,
+          "tmax": 25.8,
+          "tmin": 22.2,
+          "tmean": 23.6,
+          "rain": 10.4,
           "gust": 52.6
         },
         {
           "date": "2027-01-04",
-          "tmax": 26.1,
+          "tmax": 26.2,
           "tmin": 21.8,
           "tmean": 24.1,
-          "rain": 6.1,
-          "gust": 45.7
+          "rain": 4.5,
+          "gust": 50.4
         }
       ]
     },
@@ -3339,27 +3340,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 27.9,
-          "tmin": 23.7,
-          "tmean": 25.4,
-          "rain": 1.4,
-          "gust": 54.0
+          "tmax": 27.7,
+          "tmin": 23.8,
+          "tmean": 25.3,
+          "rain": 2.0,
+          "gust": 55.4
         },
         {
           "date": "2027-01-03",
-          "tmax": 27.1,
-          "tmin": 23.5,
-          "tmean": 25.1,
-          "rain": 3.0,
-          "gust": 53.6
+          "tmax": 27.2,
+          "tmin": 23.3,
+          "tmean": 24.9,
+          "rain": 2.2,
+          "gust": 55.1
         },
         {
           "date": "2027-01-04",
-          "tmax": 27.5,
-          "tmin": 23.0,
-          "tmean": 25.0,
-          "rain": 0.3,
-          "gust": 55.8
+          "tmax": 27.3,
+          "tmin": 22.9,
+          "tmean": 24.9,
+          "rain": 0.4,
+          "gust": 60.1
         }
       ]
     },
@@ -3372,27 +3373,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 27.3,
+          "tmax": 27.2,
           "tmin": 18.3,
-          "tmean": 22.0,
-          "rain": 0.0,
-          "gust": 54.4
-        },
-        {
-          "date": "2027-01-03",
-          "tmax": 26.8,
-          "tmin": 18.2,
           "tmean": 21.8,
           "rain": 0.0,
           "gust": 55.4
         },
         {
-          "date": "2027-01-04",
-          "tmax": 27.1,
-          "tmin": 17.2,
-          "tmean": 21.1,
+          "date": "2027-01-03",
+          "tmax": 26.3,
+          "tmin": 18.0,
+          "tmean": 21.5,
           "rain": 0.0,
-          "gust": 40.3
+          "gust": 56.2
+        },
+        {
+          "date": "2027-01-04",
+          "tmax": 26.9,
+          "tmin": 17.1,
+          "tmean": 20.9,
+          "rain": 0.0,
+          "gust": 41.0
         }
       ]
     },
@@ -3406,26 +3407,26 @@
         {
           "date": "2027-01-02",
           "tmax": 28.3,
-          "tmin": 20.2,
-          "tmean": 23.3,
-          "rain": 0.0,
-          "gust": 48.6
+          "tmin": 20.5,
+          "tmean": 23.4,
+          "rain": 0.4,
+          "gust": 51.1
         },
         {
           "date": "2027-01-03",
-          "tmax": 28.5,
-          "tmin": 21.0,
-          "tmean": 23.4,
+          "tmax": 28.2,
+          "tmin": 20.7,
+          "tmean": 23.2,
           "rain": 0.0,
-          "gust": 54.0
+          "gust": 54.4
         },
         {
           "date": "2027-01-04",
-          "tmax": 27.3,
-          "tmin": 20.0,
-          "tmean": 22.9,
+          "tmax": 27.7,
+          "tmin": 19.8,
+          "tmean": 22.8,
           "rain": 0.0,
-          "gust": 51.5
+          "gust": 49.3
         }
       ]
     },
@@ -3438,27 +3439,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 24.0,
-          "tmin": 15.6,
-          "tmean": 18.5,
+          "tmax": 23.5,
+          "tmin": 15.3,
+          "tmean": 18.4,
           "rain": 0.0,
-          "gust": 54.7
+          "gust": 56.2
         },
         {
           "date": "2027-01-03",
-          "tmax": 23.2,
-          "tmin": 14.8,
+          "tmax": 23.0,
+          "tmin": 15.1,
           "tmean": 17.8,
           "rain": 0.0,
-          "gust": 53.6
+          "gust": 57.2
         },
         {
           "date": "2027-01-04",
-          "tmax": 24.5,
-          "tmin": 14.5,
-          "tmean": 18.4,
-          "rain": 0.0,
-          "gust": 35.6
+          "tmax": 24.9,
+          "tmin": 14.4,
+          "tmean": 18.3,
+          "rain": 1.0,
+          "gust": 40.7
         }
       ]
     },
@@ -3472,26 +3473,26 @@
         {
           "date": "2027-01-02",
           "tmax": 32.7,
-          "tmin": 24.6,
-          "tmean": 28.4,
-          "rain": 0.3,
-          "gust": 61.2
+          "tmin": 24.9,
+          "tmean": 28.5,
+          "rain": 0.1,
+          "gust": 63.4
         },
         {
           "date": "2027-01-03",
-          "tmax": 33.5,
+          "tmax": 33.3,
           "tmin": 24.1,
-          "tmean": 28.4,
+          "tmean": 28.5,
           "rain": 0.0,
-          "gust": 58.7
+          "gust": 60.8
         },
         {
           "date": "2027-01-04",
-          "tmax": 32.5,
-          "tmin": 23.7,
+          "tmax": 32.2,
+          "tmin": 24.0,
           "tmean": 27.8,
           "rain": 0.0,
-          "gust": 59.0
+          "gust": 59.8
         }
       ]
     },
@@ -3504,27 +3505,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 34.2,
-          "tmin": 24.9,
-          "tmean": 29.1,
-          "rain": 0.5,
-          "gust": 23.0
+          "tmax": 33.2,
+          "tmin": 25.2,
+          "tmean": 28.8,
+          "rain": 0.2,
+          "gust": 25.2
         },
         {
           "date": "2027-01-03",
-          "tmax": 33.8,
-          "tmin": 25.0,
+          "tmax": 33.7,
+          "tmin": 25.1,
           "tmean": 29.1,
-          "rain": 0.0,
-          "gust": 21.6
+          "rain": 0.1,
+          "gust": 22.0
         },
         {
           "date": "2027-01-04",
-          "tmax": 34.0,
-          "tmin": 25.0,
-          "tmean": 29.1,
+          "tmax": 33.8,
+          "tmin": 25.1,
+          "tmean": 29.0,
           "rain": 0.0,
-          "gust": 25.2
+          "gust": 24.1
         }
       ]
     },
@@ -3537,27 +3538,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 30.7,
-          "tmin": 25.9,
+          "tmax": 30.6,
+          "tmin": 25.5,
           "tmean": 28.0,
           "rain": 0.0,
-          "gust": 58.0
+          "gust": 55.1
         },
         {
           "date": "2027-01-03",
           "tmax": 31.2,
-          "tmin": 25.6,
-          "tmean": 28.2,
+          "tmin": 25.5,
+          "tmean": 28.1,
           "rain": 0.0,
-          "gust": 54.7
+          "gust": 56.2
         },
         {
           "date": "2027-01-04",
-          "tmax": 31.4,
-          "tmin": 25.2,
+          "tmax": 31.6,
+          "tmin": 25.6,
           "tmean": 27.7,
           "rain": 0.0,
-          "gust": 46.4
+          "gust": 45.4
         }
       ]
     },
@@ -3570,26 +3571,26 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 31.3,
-          "tmin": 24.5,
-          "tmean": 27.5,
-          "rain": 0.1,
-          "gust": 28.1
+          "tmax": 30.8,
+          "tmin": 24.7,
+          "tmean": 27.4,
+          "rain": 0.3,
+          "gust": 30.2
         },
         {
           "date": "2027-01-03",
-          "tmax": 31.2,
-          "tmin": 24.9,
-          "tmean": 27.7,
-          "rain": 0.1,
-          "gust": 22.7
+          "tmax": 31.0,
+          "tmin": 24.7,
+          "tmean": 27.6,
+          "rain": 0.3,
+          "gust": 34.9
         },
         {
           "date": "2027-01-04",
-          "tmax": 31.6,
-          "tmin": 24.5,
-          "tmean": 27.7,
-          "rain": 1.6,
+          "tmax": 31.7,
+          "tmin": 24.2,
+          "tmean": 27.6,
+          "rain": 0.6,
           "gust": 25.6
         }
       ]
@@ -3603,27 +3604,27 @@
       "days": [
         {
           "date": "2027-01-02",
-          "tmax": 31.3,
-          "tmin": 23.9,
-          "tmean": 27.4,
+          "tmax": 31.0,
+          "tmin": 24.0,
+          "tmean": 27.3,
           "rain": 0.1,
-          "gust": 33.5
+          "gust": 32.4
         },
         {
           "date": "2027-01-03",
-          "tmax": 31.0,
+          "tmax": 30.8,
           "tmin": 24.2,
-          "tmean": 27.4,
-          "rain": 0.1,
-          "gust": 25.9
+          "tmean": 27.1,
+          "rain": 0.3,
+          "gust": 27.4
         },
         {
           "date": "2027-01-04",
-          "tmax": 31.0,
-          "tmin": 23.6,
-          "tmean": 27.2,
-          "rain": 0.9,
-          "gust": 25.9
+          "tmax": 30.8,
+          "tmin": 23.5,
+          "tmean": 27.1,
+          "rain": 0.1,
+          "gust": 24.5
         }
       ]
     },
@@ -3638,25 +3639,25 @@
           "date": "2027-01-02",
           "tmax": 31.8,
           "tmin": 25.5,
-          "tmean": 28.0,
-          "rain": 0.7,
-          "gust": 45.0
-        },
-        {
-          "date": "2027-01-03",
-          "tmax": 31.7,
-          "tmin": 25.9,
-          "tmean": 28.1,
-          "rain": 0.4,
+          "tmean": 27.7,
+          "rain": 3.2,
           "gust": 44.3
         },
         {
+          "date": "2027-01-03",
+          "tmax": 31.3,
+          "tmin": 25.7,
+          "tmean": 27.8,
+          "rain": 0.7,
+          "gust": 49.7
+        },
+        {
           "date": "2027-01-04",
-          "tmax": 32.3,
-          "tmin": 25.5,
-          "tmean": 27.9,
-          "rain": 1.1,
-          "gust": 31.0
+          "tmax": 32.0,
+          "tmin": 25.2,
+          "tmean": 27.7,
+          "rain": 0.5,
+          "gust": 32.4
         }
       ]
     }
@@ -3667,37 +3668,37 @@
     {
       "kind": "cold",
       "severity": 3,
-      "key": "cold:lao-cai:2027-01-04:3",
-      "title": "Rét hại ở Lào Cai ngày 04/01",
-      "detail": "Nhiệt độ trung bình ngày dự báo 12.9°C, thấp nhất 11°C.",
-      "name": "Rét hại",
-      "value": 12.9,
-      "place": "Lào Cai",
-      "lat": 22.48,
-      "lon": 103.97,
-      "date": "2027-01-04"
-    },
-    {
-      "kind": "cold",
-      "severity": 3,
       "key": "cold:lang-son:2027-01-04:3",
       "title": "Rét hại ở Lạng Sơn ngày 04/01",
-      "detail": "Nhiệt độ trung bình ngày dự báo 13.0°C, thấp nhất 10°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 12.9°C, thấp nhất 10°C.",
       "name": "Rét hại",
-      "value": 13.0,
+      "value": 12.9,
       "place": "Lạng Sơn",
       "lat": 21.85,
       "lon": 106.76,
       "date": "2027-01-04"
     },
     {
+      "kind": "wind",
+      "severity": 2,
+      "key": "wind:phan-thiet:2027-01-02:2",
+      "title": "Gió giật cấp 8 ở Phan Thiết hôm nay",
+      "detail": "Gió giật dự báo 63 km/h.",
+      "name": "Gió giật cấp 8",
+      "value": 63.4,
+      "place": "Phan Thiết",
+      "lat": 10.93,
+      "lon": 108.1,
+      "date": "2027-01-02"
+    },
+    {
       "kind": "cold",
       "severity": 2,
       "key": "cold:cao-bang:2027-01-02:2",
       "title": "Rét đậm ở Cao Bằng hôm nay",
-      "detail": "Nhiệt độ trung bình ngày dự báo 14.8°C, thấp nhất 14°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 14.9°C, thấp nhất 14°C.",
       "name": "Rét đậm",
-      "value": 14.8,
+      "value": 14.9,
       "place": "Cao Bằng",
       "lat": 22.67,
       "lon": 106.26,
@@ -3708,9 +3709,9 @@
       "severity": 2,
       "key": "cold:lang-son:2027-01-02:2",
       "title": "Rét đậm ở Lạng Sơn hôm nay",
-      "detail": "Nhiệt độ trung bình ngày dự báo 13.1°C, thấp nhất 12°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 13.2°C, thấp nhất 12°C.",
       "name": "Rét đậm",
-      "value": 13.1,
+      "value": 13.2,
       "place": "Lạng Sơn",
       "lat": 21.85,
       "lon": 106.76,
@@ -3721,9 +3722,9 @@
       "severity": 2,
       "key": "cold:son-la:2027-01-02:2",
       "title": "Rét đậm ở Sơn La hôm nay",
-      "detail": "Nhiệt độ trung bình ngày dự báo 14.8°C, thấp nhất 13°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 14.5°C, thấp nhất 13°C.",
       "name": "Rét đậm",
-      "value": 14.8,
+      "value": 14.5,
       "place": "Sơn La",
       "lat": 21.33,
       "lon": 103.91,
@@ -3734,9 +3735,9 @@
       "severity": 2,
       "key": "cold:lao-cai:2027-01-03:2",
       "title": "Rét đậm ở Lào Cai ngày mai",
-      "detail": "Nhiệt độ trung bình ngày dự báo 13.6°C, thấp nhất 12°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 13.9°C, thấp nhất 12°C.",
       "name": "Rét đậm",
-      "value": 13.6,
+      "value": 13.9,
       "place": "Lào Cai",
       "lat": 22.48,
       "lon": 103.97,
@@ -3747,9 +3748,9 @@
       "severity": 2,
       "key": "cold:lang-son:2027-01-03:2",
       "title": "Rét đậm ở Lạng Sơn ngày mai",
-      "detail": "Nhiệt độ trung bình ngày dự báo 13.8°C, thấp nhất 10°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 14.2°C, thấp nhất 11°C.",
       "name": "Rét đậm",
-      "value": 13.8,
+      "value": 14.2,
       "place": "Lạng Sơn",
       "lat": 21.85,
       "lon": 106.76,
@@ -3760,9 +3761,9 @@
       "severity": 2,
       "key": "cold:son-la:2027-01-03:2",
       "title": "Rét đậm ở Sơn La ngày mai",
-      "detail": "Nhiệt độ trung bình ngày dự báo 14.3°C, thấp nhất 12°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 14.4°C, thấp nhất 13°C.",
       "name": "Rét đậm",
-      "value": 14.3,
+      "value": 14.4,
       "place": "Sơn La",
       "lat": 21.33,
       "lon": 103.91,
@@ -3773,12 +3774,25 @@
       "severity": 2,
       "key": "cold:cao-bang:2027-01-04:2",
       "title": "Rét đậm ở Cao Bằng ngày 04/01",
-      "detail": "Nhiệt độ trung bình ngày dự báo 13.6°C, thấp nhất 11°C.",
+      "detail": "Nhiệt độ trung bình ngày dự báo 13.8°C, thấp nhất 11°C.",
       "name": "Rét đậm",
-      "value": 13.6,
+      "value": 13.8,
       "place": "Cao Bằng",
       "lat": 22.67,
       "lon": 106.26,
+      "date": "2027-01-04"
+    },
+    {
+      "kind": "cold",
+      "severity": 2,
+      "key": "cold:lao-cai:2027-01-04:2",
+      "title": "Rét đậm ở Lào Cai ngày 04/01",
+      "detail": "Nhiệt độ trung bình ngày dự báo 13.1°C, thấp nhất 11°C.",
+      "name": "Rét đậm",
+      "value": 13.1,
+      "place": "Lào Cai",
+      "lat": 22.48,
+      "lon": 103.97,
       "date": "2027-01-04"
     }
   ]
